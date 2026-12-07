@@ -70,6 +70,10 @@ Every "no queue required" decision below follows from that.
 
 ## Quickstart
 
+In a hurry? `npx easy-ping init` detects your framework and database and writes steps 2 to 4
+for you: a notify file with a first notification type, the route handler, and a secret. It never
+overwrites a file. The steps below are what it does, by hand.
+
 ### 1. Install
 
 ```bash
@@ -95,8 +99,8 @@ await createPostgresTables(query);
 export const database = postgresAdapter(query, { transaction: pgTransaction(pool) });
 ```
 
-Anything that can run a statement works: `pg`, `postgres.js`, Kysely, Neon or PlanetScale's
-serverless drivers, or Prisma's `$queryRawUnsafe`.
+Anything that can run a statement works: `pg`, `postgres.js`, Kysely, or Neon or PlanetScale's
+serverless drivers. On Prisma, use the Prisma adapter below.
 
 <details>
 <summary>Already on Drizzle</summary>
@@ -109,6 +113,20 @@ export const { notification, notificationDelivery, notificationPreference } = cr
 ```
 
 Push it with `drizzle-kit`, then `drizzleAdapter(db)` in place of `postgresAdapter`.
+
+</details>
+
+<details>
+<summary>Already on Prisma</summary>
+
+```ts
+import { prismaAdapter } from "easy-ping/adapters/prisma";
+
+export const database = prismaAdapter(prisma, { provider: "postgresql" }); // or "mysql", "sqlite"
+```
+
+The tables are Prisma models. `npx easy-ping init` appends them to `schema.prisma`, or render
+them with `renderPrismaSchema({ provider })` from `easy-ping/schema`; then `prisma migrate dev`.
 
 </details>
 
@@ -490,6 +508,7 @@ Found a vulnerability? Report it privately; see [SECURITY.md](https://github.com
 | ✅ Core `send()` pipeline, hooks, dedupe | |
 | ✅ Postgres through any driver — no ORM needed | `pg`, `postgres.js`, Kysely, Neon… |
 | ✅ Postgres via Drizzle, for those already on it | same conformance suite |
+| ✅ Prisma on Postgres, MySQL or SQLite | same conformance suite; tables are Prisma models |
 | ✅ MongoDB | same conformance suite |
 | ✅ MySQL 8 / MariaDB | `SKIP LOCKED` with a transaction, lock-free `UPDATE` without |
 | ✅ SQLite | `node:sqlite` or better-sqlite3; one writer, so the claim is one `UPDATE` |
@@ -508,7 +527,7 @@ Found a vulnerability? Report it privately; see [SECURITY.md](https://github.com
 | ✅ additive schema migrations on every SQL database | `planPostgresMigration()`, `planMysqlMigration()`, `planSqliteMigration()`; MongoDB reruns its index setup |
 | ✅ failed deliveries reachable from the instance | `notify.getFailedDeliveries()` |
 | ⬜ batching | |
-| ⬜ Prisma adapter, Vue / Svelte bindings | Kysely already works through `postgresAdapter` |
+| ⬜ Vue / Svelte bindings | |
 
 ---
 

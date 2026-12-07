@@ -1,6 +1,6 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { describe, expect, it } from "vitest";
-import { defineNotification } from "../src/index";
+import { defineNotification, type PayloadOf } from "../src/index";
 
 type CommentReply = { authorName: string; commentId: string };
 
@@ -39,5 +39,18 @@ describe("payload inference", () => {
     });
 
     expect(definition.channels).toEqual(["inApp"]);
+  });
+
+  it("types send() payloads from the schema", () => {
+    const definition = defineNotification({ schema: commentReplySchema, channels: ["inApp"] });
+    const open = defineNotification({ channels: ["inApp"] });
+
+    // Until 0.10.3 every payload was Record<string, unknown>, so neither line below was an error.
+    // @ts-expect-error commentId is missing
+    const missing: PayloadOf<typeof definition> = { authorName: "Dana" };
+    const exact: PayloadOf<typeof definition> = { authorName: "Dana", commentId: "c_1" };
+    const anything: PayloadOf<typeof open> = { whatever: 1 };
+
+    expect([missing, exact, anything]).toHaveLength(3);
   });
 });

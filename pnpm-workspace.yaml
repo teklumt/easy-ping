@@ -4,6 +4,10 @@ packages:
   - "docs"
 allowBuilds:
   esbuild: true
+  # Test-only: the Prisma adapter's tests run `prisma generate` and `prisma migrate diff`,
+  # which need the engines these download.
+  "@prisma/engines": true
+  prisma: true
   # Next's optional image optimiser. The example never uses next/image.
   sharp: false
 

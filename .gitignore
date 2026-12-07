@@ -14,3 +14,6 @@ packages/easy-ping/LICENSE
 
 # Local pack output, used to test a build in a real app before publishing.
 *.tgz
+
+# Prisma clients the adapter tests generate on each run.
+packages/easy-ping/test/.prisma/

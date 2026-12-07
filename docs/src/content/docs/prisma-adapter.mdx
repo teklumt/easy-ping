@@ -1,0 +1,96 @@
+export const frontmatter = {
+  title: "Prisma",
+  description:
+    "easy-ping on the PrismaClient you already have, on Postgres, MySQL or SQLite. The tables are Prisma models you migrate like any other.",
+};
+
+export const toc = [
+  { id: "setup", label: "Setup" },
+  { id: "models", label: "Adding the models" },
+  { id: "how", label: "How it works" },
+  { id: "caveats", label: "What to know" },
+];
+
+## Setup <a id="setup" />
+
+<CodeBlock title="notify.ts">
+
+```ts
+import { prismaAdapter } from "easy-ping/adapters/prisma";
+import { prisma } from "./db";   // your existing PrismaClient
+
+export const notify = easyPing({
+  database: prismaAdapter(prisma, { provider: "postgresql" }),   // or "mysql", "sqlite"
+  // ...
+});
+```
+
+</CodeBlock>
+
+`provider` is the one in your `schema.prisma` datasource block. Everything above the adapter is
+identical to every other database.
+
+## Adding the models <a id="models" />
+
+The tables are ordinary Prisma models, so `prisma migrate dev` creates them and your migration
+history stays the single source of truth. `npx easy-ping init` appends them to `schema.prisma`
+for you; or render them yourself:
+
+<CodeBlock bare title="scripts/easy-ping-models.ts">
+
+```ts
+import { appendFileSync } from "node:fs";
+import { pushSchema } from "easy-ping/plugins/push";
+import { renderPrismaSchema } from "easy-ping/schema";
+
+appendFileSync(
+  "prisma/schema.prisma",
+  `\n${renderPrismaSchema({ provider: "postgresql", plugins: [pushSchema] })}`,
+);
+```
+
+</CodeBlock>
+
+Then `npx prisma migrate dev --name easy-ping`. The core tables are always included; pass the
+schema of every plugin you register (the same table as on the [MySQL page](/docs/mysql-adapter#tables)
+lists where each comes from). Models are named `EasyPingNotification` and so on, so they cannot
+clash with a `Notification` model of your own; `modelPrefix` changes that.
+
+The rendered models produce exactly the columns, types, defaults, keys and indexes that
+easy-ping's own DDL does. The test suite checks this with `prisma migrate diff` on every
+database, so a database created with `createPostgresTables` before you moved to Prisma
+needs no migration at all: baseline it with `prisma migrate resolve`.
+
+## How it works <a id="how" />
+
+Prisma supplies the connection; the queries are the same SQL the [Postgres](/docs/postgres-adapter),
+[MySQL](/docs/mysql-adapter) and [SQLite](/docs/sqlite-adapter) adapters send, through
+`$queryRawUnsafe` and `$executeRawUnsafe` with bound parameters. Multi-statement writes run in an
+interactive `$transaction`, which also gives MySQL its `FOR UPDATE SKIP LOCKED` claim. It runs
+against the same conformance suite as every other adapter, on all three databases.
+
+<CodeBlock bare>
+
+```ts
+prismaAdapter(prisma, {
+  provider: "postgresql",
+  prefix: "",                          // must match easyPing's tablePrefix
+  transaction: { timeout: 10_000 },    // interactive transaction options; false turns them off
+});
+```
+
+</CodeBlock>
+
+A client from `prisma.$extends(...)` works too.
+
+## What to know <a id="caveats" />
+
+- **A non-public Postgres schema needs `search_path`.** Prisma's `?schema=` setting qualifies its
+  model queries only; raw SQL resolves names through `search_path`. With the pg driver adapter:
+  `new PrismaPg({ connectionString, options: "-c search_path=app" })`.
+- **On SQLite, date columns have no default.** The only default that writes easy-ping's ISO text is
+  a `strftime()` expression, and Prisma's SQLite differ never matches a function default to what it
+  reads back, so every `migrate dev` would redefine the tables. easy-ping writes every date itself,
+  from the app clock, so nothing depends on the default. Dates and JSON are `String` columns there.
+- **CockroachDB, SQL Server and MongoDB through Prisma are not supported.** On MongoDB use the
+  [MongoDB adapter](/docs/mongodb-adapter) with the same database.

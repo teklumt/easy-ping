@@ -37,6 +37,15 @@ export type AnyNotificationDefinition = {
 
 export type NotificationDefinitions = Record<string, AnyNotificationDefinition>;
 
-export type PayloadOf<TDef> = TDef extends { schema: infer TSchema extends StandardSchemaV1 }
-  ? StandardSchemaV1.InferOutput<TSchema>
+/**
+ * `schema` is optional on a definition, so the match has to be against an optional property: a
+ * required `{ schema: infer T }` never matched, and every payload fell back to the open record.
+ * Wrapped in a tuple so `T | undefined` is not distributed into that fallback either.
+ */
+export type PayloadOf<TDef> = TDef extends { schema?: infer TSchema }
+  ? [NonNullable<TSchema>] extends [never]
+    ? Record<string, unknown>
+    : [NonNullable<TSchema>] extends [StandardSchemaV1]
+      ? StandardSchemaV1.InferOutput<NonNullable<TSchema>>
+      : Record<string, unknown>
   : Record<string, unknown>;

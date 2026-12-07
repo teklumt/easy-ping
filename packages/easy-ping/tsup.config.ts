@@ -25,6 +25,7 @@ export default defineConfig([
       "adapters/postgres": "src/adapters/postgres/index.ts",
       "adapters/mysql": "src/adapters/mysql/index.ts",
       "adapters/sqlite": "src/adapters/sqlite/index.ts",
+      "adapters/prisma": "src/adapters/prisma/index.ts",
       schema: "src/schema/index.ts",
       testing: "src/testing/index.ts",
       "providers/resend": "src/providers/resend/index.ts",
@@ -60,5 +61,14 @@ export default defineConfig([
     // Both come from the app's own bundle; react-native is not even installable here.
     external: ["react", "react-native"],
     treeshake: false,
+  },
+  {
+    // The `easy-ping` bin. ESM only and no declarations: nothing imports it.
+    entry: { cli: "src/cli/bin.ts" },
+    format: ["esm"],
+    target: "node20",
+    dts: false,
+    sourcemap: false,
+    banner: { js: "#!/usr/bin/env node" },
   },
 ]);
