@@ -33,10 +33,47 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.11.0",
+    date: "2026-12-07",
+    summary: "Prisma support, a one-command setup, and payloads that are actually type-checked.",
+    current: true,
+    changes: [
+      {
+        kind: "added",
+        title: "Prisma adapter",
+        detail:
+          "prismaAdapter(prisma, { provider }) from easy-ping/adapters/prisma runs on the PrismaClient " +
+          "you already have, on Postgres, MySQL or SQLite. The tables are Prisma models from " +
+          "renderPrismaSchema, migrated with prisma migrate dev like any other.",
+      },
+      {
+        kind: "added",
+        title: "npx easy-ping init",
+        detail:
+          "Detects the framework, database and validator, then writes a notify file with a first " +
+          "notification type, the Next.js route handler, the Prisma models and a NOTIFY_SECRET. " +
+          "It never overwrites a file.",
+      },
+      {
+        kind: "fixed",
+        title: "send() payloads are type-checked against the schema",
+        detail:
+          "Every payload was typed as an open record, so a wrong payload compiled. It is now a " +
+          "type error. Code that sent payloads not matching its schema will see new errors.",
+      },
+      {
+        kind: "fixed",
+        title: "CommonJS users get CommonJS types",
+        detail:
+          "require() now resolves each entry point's .d.cts declarations instead of the ESM ones. " +
+          "publint and arethetypeswrong check the package in CI from now on.",
+      },
+    ],
+  },
+  {
     version: "0.10.3",
     date: "2026-10-28",
     summary: "A third of the download size: the package no longer ships source maps.",
-    current: true,
     changes: [
       {
         kind: "changed",
