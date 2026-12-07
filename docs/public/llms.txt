@@ -44,6 +44,7 @@ fetch /llms-full.txt from this same origin.
 
 - [Postgres · any driver](/docs/postgres-adapter): Postgres without an ORM. One function — run a parameterised statement, return rows — is the entire contract.
 - [Drizzle · Postgres](/docs/drizzle-adapter): The reference adapter — raw SQL under a Drizzle-shaped schema, with an atomic FOR UPDATE SKIP LOCKED claim.
+- [Prisma](/docs/prisma-adapter): easy-ping on the PrismaClient you already have, on Postgres, MySQL or SQLite. The tables are Prisma models you migrate like any other.
 - [MongoDB](/docs/mongodb-adapter): The same library, the same conformance suite, no tables — just indexes.
 - [MySQL](/docs/mysql-adapter): MySQL 8 or MariaDB through any driver. The same query-function contract as Postgres, plus the row count MySQL needs because it has no RETURNING.
 - [SQLite](/docs/sqlite-adapter): SQLite through node:sqlite, better-sqlite3 or anything with the same prepare().all()/run() shape. One writer, so the claim is one UPDATE.

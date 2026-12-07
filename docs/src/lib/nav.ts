@@ -57,6 +57,7 @@ export const NAV: readonly NavGroup[] = [
     items: [
       { label: "Postgres · any driver", slug: "postgres-adapter" },
       { label: "Drizzle · Postgres", slug: "drizzle-adapter" },
+      { label: "Prisma", slug: "prisma-adapter" },
       { label: "MongoDB", slug: "mongodb-adapter" },
       { label: "MySQL", slug: "mysql-adapter" },
       { label: "SQLite", slug: "sqlite-adapter" },

@@ -13,6 +13,20 @@ export const toc = [
   { id: "s6", label: "6 · Wire the cron" },
 ];
 
+<CodeBlock bare>
+
+```bash
+npx easy-ping init
+```
+
+</CodeBlock>
+
+That does steps 1 to 3 for you: it detects the framework (Next.js, Hono, Express, plain Node),
+the database (Prisma, Drizzle, pg, postgres.js, MySQL, SQLite, MongoDB) and the validator, writes
+a notify file with a first notification type, the Next.js route handler, Prisma's models when you
+use Prisma, and a random `NOTIFY_SECRET`. It never overwrites a file, and `--dry-run` shows what it
+would write. The steps below are the same thing by hand.
+
 ## 1 · Create the tables <a id="s1" />
 
 The library owns four tables and never touches your user table. It references user ids instead.

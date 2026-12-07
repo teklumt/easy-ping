@@ -51,6 +51,9 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm type-budget
+      # publint and arethetypeswrong against the packed tarball. node10 resolution is skipped:
+      # it predates `exports`, so no subpath can resolve there, and engines.node is >=20.
+      - run: pnpm check-packaging
 
   runtime-floor:
     # Guards `engines.node`. The suite runs on the toolchain version, so

@@ -10,5 +10,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["test/**/*.test.ts"],
+    // Generates the Prisma clients the prisma-* backends use. Seconds, not minutes.
+    globalSetup: ["test/helpers/prisma-global-setup.ts"],
   },
 });

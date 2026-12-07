@@ -176,6 +176,11 @@ Adapters (no ORM is required — pick ONE):
     postgresSignals(sql, { channel?, onError? }) — LISTEN/NOTIFY wake-ups across replicas; sql is
     postgres.js-shaped (listen/notify); pgListenNotify(client) adapts a dedicated pg Client.
   drizzleAdapter(db, { prefix? })            from 'easy-ping/adapters/drizzle'
+  prismaAdapter(prisma, { provider, prefix?, transaction? })  from 'easy-ping/adapters/prisma'
+    provider is the schema.prisma datasource provider: 'postgresql' | 'mysql' | 'sqlite'. Uses the app's own
+    PrismaClient ($queryRawUnsafe, interactive $transaction). Tables are Prisma models: append
+    renderPrismaSchema({ provider, plugins?: [pushSchema], prefix? }) from 'easy-ping/schema' to schema.prisma
+    (npx easy-ping init does it), then prisma migrate dev. Non-public Postgres schema: set search_path.
   mongoAdapter(db, { client, prefix? })      from 'easy-ping/adapters/mongodb'
     mongoSignals(db, { collection?, size?, onError? }) — change-stream wake-ups (needs the replica set)
   mysqlAdapter(query, { prefix?, transaction? })   from 'easy-ping/adapters/mysql'

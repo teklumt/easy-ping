@@ -47,6 +47,9 @@ or ORM, the auth library and where the app runs usually answer every question be
    - Postgres without an ORM: \`postgresAdapter\`, tables from \`createPostgresTables\`.
    - Drizzle: \`drizzleAdapter\`. Core tables from \`createSchema()\` in the Drizzle schema; plugin
      tables written by \`renderDrizzleSchema\` to a file drizzle-kit reads.
+   - Prisma: \`prismaAdapter(prisma, { provider })\` from \`easy-ping/adapters/prisma\`. Tables are
+     Prisma models from \`renderPrismaSchema\` (or \`npx easy-ping init\`) appended to
+     schema.prisma, then \`prisma migrate dev\`.
    - MySQL: \`mysqlAdapter\` and \`createMysqlTables\`. SQLite: \`sqliteAdapter\` and
      \`createSqliteTables\`.
    - MongoDB: \`mongoAdapter\` and \`createMongoIndexes\`; see

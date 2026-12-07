@@ -9,5 +9,7 @@ export { INTROSPECT_SQL, planPostgresMigration } from "./migrate-sql";
 export { planSqliteMigration, SQLITE_INTROSPECT_SQL } from "./migrate-sqlite";
 export { renderDrizzleSchema } from "./render-drizzle";
 export { renderMysqlDdl } from "./render-mysql";
+export type { PrismaSchemaProvider, RenderPrismaSchemaOptions } from "./render-prisma";
+export { renderPrismaSchema } from "./render-prisma";
 export { renderPostgresDdl } from "./render-sql";
 export { renderSqliteDdl } from "./render-sqlite";

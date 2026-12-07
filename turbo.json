@@ -14,6 +14,13 @@
     "type-budget": {
       "dependsOn": ["^build"]
     },
+    // publint and arethetypeswrong read the packed tarball, so the package's own build has to
+    // exist first. Both catch exports-map mistakes the test suite cannot see: the suite imports
+    // from src, not from what npm ships.
+    "check-packaging": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
     "test": {
       "dependsOn": ["^build"],
       // Uncacheable on purpose. Part of the suite runs against a live Postgres,

@@ -32,6 +32,7 @@
     "type-safe",
     "self-hosted",
     "drizzle",
+    "prisma",
     "postgres",
     "mongodb",
     "react",
@@ -50,6 +51,9 @@
   ],
   "type": "module",
   "sideEffects": false,
+  "bin": {
+    "easy-ping": "./dist/cli.js"
+  },
   "files": [
     "dist",
     "README.md",
@@ -57,130 +61,265 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./adapters/drizzle": {
-      "types": "./dist/adapters/drizzle.d.ts",
-      "import": "./dist/adapters/drizzle.js",
-      "require": "./dist/adapters/drizzle.cjs"
+      "import": {
+        "types": "./dist/adapters/drizzle.d.ts",
+        "default": "./dist/adapters/drizzle.js"
+      },
+      "require": {
+        "types": "./dist/adapters/drizzle.d.cts",
+        "default": "./dist/adapters/drizzle.cjs"
+      }
     },
     "./adapters/mongodb": {
-      "types": "./dist/adapters/mongodb.d.ts",
-      "import": "./dist/adapters/mongodb.js",
-      "require": "./dist/adapters/mongodb.cjs"
+      "import": {
+        "types": "./dist/adapters/mongodb.d.ts",
+        "default": "./dist/adapters/mongodb.js"
+      },
+      "require": {
+        "types": "./dist/adapters/mongodb.d.cts",
+        "default": "./dist/adapters/mongodb.cjs"
+      }
     },
     "./adapters/postgres": {
-      "types": "./dist/adapters/postgres.d.ts",
-      "import": "./dist/adapters/postgres.js",
-      "require": "./dist/adapters/postgres.cjs"
+      "import": {
+        "types": "./dist/adapters/postgres.d.ts",
+        "default": "./dist/adapters/postgres.js"
+      },
+      "require": {
+        "types": "./dist/adapters/postgres.d.cts",
+        "default": "./dist/adapters/postgres.cjs"
+      }
     },
     "./adapters/mysql": {
-      "types": "./dist/adapters/mysql.d.ts",
-      "import": "./dist/adapters/mysql.js",
-      "require": "./dist/adapters/mysql.cjs"
+      "import": {
+        "types": "./dist/adapters/mysql.d.ts",
+        "default": "./dist/adapters/mysql.js"
+      },
+      "require": {
+        "types": "./dist/adapters/mysql.d.cts",
+        "default": "./dist/adapters/mysql.cjs"
+      }
     },
     "./adapters/sqlite": {
-      "types": "./dist/adapters/sqlite.d.ts",
-      "import": "./dist/adapters/sqlite.js",
-      "require": "./dist/adapters/sqlite.cjs"
+      "import": {
+        "types": "./dist/adapters/sqlite.d.ts",
+        "default": "./dist/adapters/sqlite.js"
+      },
+      "require": {
+        "types": "./dist/adapters/sqlite.d.cts",
+        "default": "./dist/adapters/sqlite.cjs"
+      }
+    },
+    "./adapters/prisma": {
+      "import": {
+        "types": "./dist/adapters/prisma.d.ts",
+        "default": "./dist/adapters/prisma.js"
+      },
+      "require": {
+        "types": "./dist/adapters/prisma.d.cts",
+        "default": "./dist/adapters/prisma.cjs"
+      }
     },
     "./schema": {
-      "types": "./dist/schema.d.ts",
-      "import": "./dist/schema.js",
-      "require": "./dist/schema.cjs"
+      "import": {
+        "types": "./dist/schema.d.ts",
+        "default": "./dist/schema.js"
+      },
+      "require": {
+        "types": "./dist/schema.d.cts",
+        "default": "./dist/schema.cjs"
+      }
     },
     "./package.json": "./package.json",
     "./providers/resend": {
-      "types": "./dist/providers/resend.d.ts",
-      "import": "./dist/providers/resend.js",
-      "require": "./dist/providers/resend.cjs"
+      "import": {
+        "types": "./dist/providers/resend.d.ts",
+        "default": "./dist/providers/resend.js"
+      },
+      "require": {
+        "types": "./dist/providers/resend.d.cts",
+        "default": "./dist/providers/resend.cjs"
+      }
     },
     "./testing": {
-      "types": "./dist/testing.d.ts",
-      "import": "./dist/testing.js",
-      "require": "./dist/testing.cjs"
+      "import": {
+        "types": "./dist/testing.d.ts",
+        "default": "./dist/testing.js"
+      },
+      "require": {
+        "types": "./dist/testing.d.cts",
+        "default": "./dist/testing.cjs"
+      }
     },
     "./client": {
-      "types": "./dist/client.d.ts",
-      "import": "./dist/client.js",
-      "require": "./dist/client.cjs"
+      "import": {
+        "types": "./dist/client.d.ts",
+        "default": "./dist/client.js"
+      },
+      "require": {
+        "types": "./dist/client.d.cts",
+        "default": "./dist/client.cjs"
+      }
     },
     "./react": {
-      "types": "./dist/react.d.ts",
-      "import": "./dist/react.js",
-      "require": "./dist/react.cjs"
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
     },
     "./react-native": {
-      "types": "./dist/react-native.d.ts",
-      "import": "./dist/react-native.js",
-      "require": "./dist/react-native.cjs"
+      "import": {
+        "types": "./dist/react-native.d.ts",
+        "default": "./dist/react-native.js"
+      },
+      "require": {
+        "types": "./dist/react-native.d.cts",
+        "default": "./dist/react-native.cjs"
+      }
     },
     "./plugins/preferences": {
-      "types": "./dist/plugins/preferences.d.ts",
-      "import": "./dist/plugins/preferences.js",
-      "require": "./dist/plugins/preferences.cjs"
+      "import": {
+        "types": "./dist/plugins/preferences.d.ts",
+        "default": "./dist/plugins/preferences.js"
+      },
+      "require": {
+        "types": "./dist/plugins/preferences.d.cts",
+        "default": "./dist/plugins/preferences.cjs"
+      }
     },
     "./plugins/preferences/client": {
-      "types": "./dist/plugins/preferences-client.d.ts",
-      "import": "./dist/plugins/preferences-client.js",
-      "require": "./dist/plugins/preferences-client.cjs"
+      "import": {
+        "types": "./dist/plugins/preferences-client.d.ts",
+        "default": "./dist/plugins/preferences-client.js"
+      },
+      "require": {
+        "types": "./dist/plugins/preferences-client.d.cts",
+        "default": "./dist/plugins/preferences-client.cjs"
+      }
     },
     "./plugins/preferences/react": {
-      "types": "./dist/plugins/preferences-react.d.ts",
-      "import": "./dist/plugins/preferences-react.js",
-      "require": "./dist/plugins/preferences-react.cjs"
+      "import": {
+        "types": "./dist/plugins/preferences-react.d.ts",
+        "default": "./dist/plugins/preferences-react.js"
+      },
+      "require": {
+        "types": "./dist/plugins/preferences-react.d.cts",
+        "default": "./dist/plugins/preferences-react.cjs"
+      }
     },
     "./node": {
-      "types": "./dist/node.d.ts",
-      "import": "./dist/node.js",
-      "require": "./dist/node.cjs"
+      "import": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "require": {
+        "types": "./dist/node.d.cts",
+        "default": "./dist/node.cjs"
+      }
     },
     "./plugins/digests": {
-      "types": "./dist/plugins/digests.d.ts",
-      "import": "./dist/plugins/digests.js",
-      "require": "./dist/plugins/digests.cjs"
+      "import": {
+        "types": "./dist/plugins/digests.d.ts",
+        "default": "./dist/plugins/digests.js"
+      },
+      "require": {
+        "types": "./dist/plugins/digests.d.cts",
+        "default": "./dist/plugins/digests.cjs"
+      }
     },
     "./plugins/push": {
-      "types": "./dist/plugins/push.d.ts",
-      "import": "./dist/plugins/push.js",
-      "require": "./dist/plugins/push.cjs"
+      "import": {
+        "types": "./dist/plugins/push.d.ts",
+        "default": "./dist/plugins/push.js"
+      },
+      "require": {
+        "types": "./dist/plugins/push.d.cts",
+        "default": "./dist/plugins/push.cjs"
+      }
     },
     "./plugins/telegram": {
-      "types": "./dist/plugins/telegram.d.ts",
-      "import": "./dist/plugins/telegram.js",
-      "require": "./dist/plugins/telegram.cjs"
+      "import": {
+        "types": "./dist/plugins/telegram.d.ts",
+        "default": "./dist/plugins/telegram.js"
+      },
+      "require": {
+        "types": "./dist/plugins/telegram.d.cts",
+        "default": "./dist/plugins/telegram.cjs"
+      }
     },
     "./plugins/mobile-push": {
-      "types": "./dist/plugins/mobile-push.d.ts",
-      "import": "./dist/plugins/mobile-push.js",
-      "require": "./dist/plugins/mobile-push.cjs"
+      "import": {
+        "types": "./dist/plugins/mobile-push.d.ts",
+        "default": "./dist/plugins/mobile-push.js"
+      },
+      "require": {
+        "types": "./dist/plugins/mobile-push.d.cts",
+        "default": "./dist/plugins/mobile-push.cjs"
+      }
     },
     "./providers/web-push": {
-      "types": "./dist/providers/web-push.d.ts",
-      "import": "./dist/providers/web-push.js",
-      "require": "./dist/providers/web-push.cjs"
+      "import": {
+        "types": "./dist/providers/web-push.d.ts",
+        "default": "./dist/providers/web-push.js"
+      },
+      "require": {
+        "types": "./dist/providers/web-push.d.cts",
+        "default": "./dist/providers/web-push.cjs"
+      }
     },
     "./providers/telegram": {
-      "types": "./dist/providers/telegram.d.ts",
-      "import": "./dist/providers/telegram.js",
-      "require": "./dist/providers/telegram.cjs"
+      "import": {
+        "types": "./dist/providers/telegram.d.ts",
+        "default": "./dist/providers/telegram.js"
+      },
+      "require": {
+        "types": "./dist/providers/telegram.d.cts",
+        "default": "./dist/providers/telegram.cjs"
+      }
     },
     "./providers/expo-push": {
-      "types": "./dist/providers/expo-push.d.ts",
-      "import": "./dist/providers/expo-push.js",
-      "require": "./dist/providers/expo-push.cjs"
+      "import": {
+        "types": "./dist/providers/expo-push.d.ts",
+        "default": "./dist/providers/expo-push.js"
+      },
+      "require": {
+        "types": "./dist/providers/expo-push.d.cts",
+        "default": "./dist/providers/expo-push.cjs"
+      }
     },
     "./browser": {
-      "types": "./dist/browser.d.ts",
-      "import": "./dist/browser.js",
-      "require": "./dist/browser.cjs"
+      "import": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
+      },
+      "require": {
+        "types": "./dist/browser.d.cts",
+        "default": "./dist/browser.cjs"
+      }
     },
     "./sw": {
-      "types": "./dist/sw.d.ts",
-      "import": "./dist/sw.js",
-      "require": "./dist/sw.cjs"
+      "import": {
+        "types": "./dist/sw.d.ts",
+        "default": "./dist/sw.js"
+      },
+      "require": {
+        "types": "./dist/sw.d.cts",
+        "default": "./dist/sw.cjs"
+      }
     }
   },
   "peerDependencies": {
@@ -205,10 +344,16 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "type-budget": "node scripts/check-type-budget.mjs",
+    "check-packaging": "publint --strict && attw --pack . --profile node16",
     "check-node-floor": "node scripts/check-node-floor.mjs",
     "prepack": "node scripts/copy-docs.mjs"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@prisma/adapter-libsql": "^7.10.1",
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "drizzle-orm": "^0.45.4",
@@ -216,6 +361,8 @@
     "mongodb": "^7.7.0",
     "mysql2": "^3.24.6",
     "postgres": "^3.4.9",
+    "prisma": "^7.10.1",
+    "publint": "^0.3.25",
     "react": "^19.3.1",
     "tsup": "^8.5.1",
     "typescript": "^5.7.0",
